@@ -45,10 +45,18 @@ from typing import Dict, List, Optional
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "src"))
 
-from metrics_v2 import cluster_bootstrap_ci, jss  # noqa: E402
-from multiplicity import (  # noqa: E402
-    bootstrap_p_value, minimum_detectable_effect, practically_meaningful,
-)
+try:
+    from metrics_v2 import cluster_bootstrap_ci, jss  # noqa: E402
+    from multiplicity import (  # noqa: E402
+        bootstrap_p_value, minimum_detectable_effect, practically_meaningful,
+    )
+except ModuleNotFoundError as exc:
+    if exc.name != "numpy":
+        raise
+    raise SystemExit(
+        "ERROR: this command needs numpy. Install it with: "
+        "python -m pip install numpy"
+    ) from None
 from structural_variants import LABEL_SETS, UNCLEAR  # noqa: E402
 
 TASKS = ("factuality", "coherence", "relevance", "preference")
